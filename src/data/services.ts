@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-11-30T03:56:27.275Z
+// Updated via Rooter-X Admin Portal on 2026-12-02T22:56:16.720Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -355,6 +355,9 @@ export const SERVICES: ServiceData[] = [
         "question": "Does Rooter-X Plumbing offer hydro jetting in Orange County?",
         "answer": "Yes- Rooter-X Plumbing provides professional hydro jetting and drain cleaning services throughout Orange County, including Fullerton and surrounding communities. Contact us to schedule service."
       }
+    ],
+    "youtubeVideos": [
+      "https://youtube.com/shorts/a5e3mBgU8HA"
     ]
   },
   {
