@@ -7,9 +7,11 @@ import MobileActionBar from "@/components/shell/MobileActionBar.astro";
 import CredibilityBlock from "@/components/blocks/CredibilityBlock.astro";
 import ContactForm from "@/components/ui/ContactForm.astro";
 import Button from "@/components/ui/Button.astro";
+import ServiceVideoBadge from "@/components/ui/ServiceVideoBadge.astro";
 import { BUSINESS } from "@/config/business";
 import { SERVICES } from "@/data/services";
 import { CITIES, type CityData } from "@/data/cities";
+import { parseYouTubeVideos } from "@/utils/youtube";
 import { MapPin, ArrowRight, ShieldCheck, Clock, Award, CheckCircle2, Wrench } from "lucide-astro";
 
 export async function getStaticPaths() {
@@ -305,9 +307,12 @@ const whyChooseCity = [
             class="p-5 bg-rx-paper rounded-[8px] border border-hairline hover:border-rx-blue transition-colors flex flex-col justify-between group"
           >
             <div>
-              <span class="font-mono text-xs-rx text-rx-blue uppercase block mb-1">
-                Service 0{svc.order}
-              </span>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-xs-rx text-rx-blue uppercase block">
+                  Service 0{svc.order}
+                </span>
+                <ServiceVideoBadge count={parseYouTubeVideos(svc.youtubeVideos).length} />
+              </div>
               <h3 class="text-base-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors mb-2">
                 {svc.title}
               </h3>

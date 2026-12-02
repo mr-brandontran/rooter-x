@@ -8,11 +8,18 @@ import CredibilityBlock from "@/components/blocks/CredibilityBlock.astro";
 import ReviewsBlock from "@/components/blocks/ReviewsBlock.astro";
 import ContactForm from "@/components/ui/ContactForm.astro";
 import Button from "@/components/ui/Button.astro";
+import ServiceVideoBadge from "@/components/ui/ServiceVideoBadge.astro";
 import { BUSINESS } from "@/config/business";
 import { SERVICES } from "@/data/services";
 import { CITIES } from "@/data/cities";
 import { SYMPTOMS, WHY_CHOOSE_BLOCKS, HOMEPAGE_FAQS } from "@/data/homepage";
+import { parseYouTubeVideos } from "@/utils/youtube";
 import { ArrowRight, Phone, ShieldCheck, Clock, Award } from "lucide-astro";
+
+const videoCountBySlug = new Map(
+  SERVICES.map((svc) => [svc.slug, parseYouTubeVideos(svc.youtubeVideos).length])
+);
+const getVideoCount = (slug: string) => videoCountBySlug.get(slug) || 0;
 
 // FAQPage JSON-LD schema
 const faqSchema = {
@@ -242,11 +249,12 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="100"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <rect x="2" y="6" width="20" height="12" rx="2" />
               <circle cx="12" cy="12" r="3" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("camera-inspection")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Sewer Camera Inspections
@@ -258,10 +266,11 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="150"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("drain-cleaning")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Drain Cleaning
@@ -273,10 +282,11 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="200"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M2 12h5l2 8 5-16 2 8h6" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("hydro-jetting")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Hydro Jetting
@@ -288,11 +298,12 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="100"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("sewage-pipe-burst")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Sewage Pipe Bursting
@@ -304,11 +315,12 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="150"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="m15 5 4 4" />
               <path d="M13 7 4 16v4h4l9-9" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("sewer-line-spot-repairs")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Sewer Line Spot Repairs
@@ -320,10 +332,11 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="200"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("epoxy-pipe-lining")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Epoxy Pipe Lining (CIPP)
@@ -335,11 +348,12 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="100"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <circle cx="12" cy="12" r="10" />
               <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("boring")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Directional Boring
@@ -351,13 +365,14 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="150"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
               <path d="M21 3v5h-5" />
               <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
               <path d="M8 16H3v5" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("repipe")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Whole-House Repiping
@@ -369,10 +384,11 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="200"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("water-heater-installation")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Water Heater Installation
@@ -384,10 +400,11 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="100"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("tankless-installation")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Tankless Water Heaters
@@ -399,7 +416,7 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="150"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <line x1="12" y1="2" x2="12" y2="6" />
               <line x1="12" y1="18" x2="12" y2="22" />
@@ -410,6 +427,7 @@ const faqSchema = {
               <line x1="4.93" y1="19.07" x2="7.76" y2="16.24" />
               <line x1="16.24" y1="7.76" x2="19.07" y2="4.93" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("leak-detection")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             Leak Detection & Line Locating
@@ -421,7 +439,7 @@ const faqSchema = {
           class="group p-8 bg-white rounded-[8px] border border-hairline hover:border-rx-blue transition-colors shadow-sm flex flex-col justify-between min-h-[180px] scroll-reveal-scale"
           data-delay="200"
         >
-          <div class="mb-6">
+          <div class="mb-6 flex items-start justify-between gap-2">
             <svg class="w-10 h-10 text-rx-blue stroke-[1.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
               <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
@@ -431,6 +449,7 @@ const faqSchema = {
               <path d="M10 14h4" />
               <path d="M10 18h4" />
             </svg>
+            <ServiceVideoBadge count={getVideoCount("new-construction")} />
           </div>
           <h3 class="text-xl-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors">
             New Construction Plumbing

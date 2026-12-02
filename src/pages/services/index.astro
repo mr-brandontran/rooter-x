@@ -6,8 +6,10 @@ import Footer from "@/components/shell/Footer.astro";
 import MobileActionBar from "@/components/shell/MobileActionBar.astro";
 import CredibilityBlock from "@/components/blocks/CredibilityBlock.astro";
 import Button from "@/components/ui/Button.astro";
+import ServiceVideoBadge from "@/components/ui/ServiceVideoBadge.astro";
 import { BUSINESS } from "@/config/business";
 import { SERVICES } from "@/data/services";
+import { parseYouTubeVideos } from "@/utils/youtube";
 import { ArrowRight } from "lucide-astro";
 ---
 
@@ -43,7 +45,7 @@ import { ArrowRight } from "lucide-astro";
             class="group flex flex-col justify-between bg-rx-paper rounded-[8px] border border-hairline p-6 hover:border-rx-blue transition-colors"
           >
             <div>
-              <div class="h-48 w-full overflow-hidden rounded-[6px] mb-5 bg-rx-ink">
+              <div class="relative h-48 w-full overflow-hidden rounded-[6px] mb-5 bg-rx-ink">
                 <img
                   src={svc.image}
                   alt={svc.title}
@@ -52,6 +54,9 @@ import { ArrowRight } from "lucide-astro";
                   height="350"
                   loading="lazy"
                 />
+                <div class="absolute top-3 right-3">
+                  <ServiceVideoBadge count={parseYouTubeVideos(svc.youtubeVideos).length} variant="overlay" />
+                </div>
               </div>
               <span class="font-mono text-xs-rx font-semibold text-rx-blue uppercase block mb-1">
                 Service 0{svc.order}

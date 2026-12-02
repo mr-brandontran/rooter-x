@@ -65,7 +65,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         commitMessage = `Admin update: service ${payload.data?.slug || "data"}`;
         newFileContent = `// Updated via Rooter-X Admin Portal on ${new Date().toISOString()}\n` +
           `export interface ServiceFAQ {\n  question: string;\n  answer: string;\n}\n\n` +
-          `export interface ServiceData {\n  title: string;\n  slug: string;\n  order: number;\n  icon: string;\n  shortDescription: string;\n  h1: string;\n  overviewH2: string;\n  paragraphs: string[];\n  expanderParagraphs: string[];\n  badgeRow: string[];\n  signsHeading: string;\n  signsIntro: string;\n  signs: { label: string; description: string; relatedServiceSlug?: string }[];\n  benefitsHeading: string;\n  benefits: { label: string; description: string }[];\n  ctaHeadline: string;\n  faqs: ServiceFAQ[];\n  image: string;\n  galleryImages: string[];\n  galleryImageClasses?: string[];\n}\n\n` +
+          `export interface ServiceData {\n  title: string;\n  slug: string;\n  order: number;\n  icon: string;\n  shortDescription: string;\n  h1: string;\n  overviewH2: string;\n  paragraphs: string[];\n  expanderParagraphs: string[];\n  badgeRow: string[];\n  signsHeading: string;\n  signsIntro: string;\n  signs: { label: string; description: string; relatedServiceSlug?: string }[];\n  benefitsHeading: string;\n  benefits: { label: string; description: string }[];\n  ctaHeadline: string;\n  faqs: ServiceFAQ[];\n  image: string;\n  galleryImages: string[];\n  galleryImageClasses?: string[];\n  youtubeVideos?: string[];\n}\n\n` +
           `export const SERVICES: ServiceData[] = ${JSON.stringify(payload.data, null, 2)};\n`;
       } else if (payload.type === "blog") {
         filePath = "src/data/blog.ts";

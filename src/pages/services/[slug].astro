@@ -6,6 +6,7 @@ import Footer from "@/components/shell/Footer.astro";
 import MobileActionBar from "@/components/shell/MobileActionBar.astro";
 import CredibilityBlock from "@/components/blocks/CredibilityBlock.astro";
 import ContactForm from "@/components/ui/ContactForm.astro";
+import YouTubeVideoGrid from "@/components/ui/YouTubeVideoGrid.astro";
 import Button from "@/components/ui/Button.astro";
 import { BUSINESS } from "@/config/business";
 import { SERVICES, type ServiceData } from "@/data/services";
@@ -167,6 +168,9 @@ const badges = [
               </button>
             ))}
           </div>
+
+          <!-- Embedded YouTube Videos (when added via Admin Portal) -->
+          <YouTubeVideoGrid videos={service.youtubeVideos} serviceTitle={service.title} />
 
           <!-- Paragraphs & Read More Expander -->
           <div class="space-y-4 text-base-rx text-rx-ink/90 font-body measure-prose">

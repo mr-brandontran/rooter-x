@@ -1,0 +1,25 @@
+---
+import { Play } from "lucide-astro";
+
+export interface Props {
+  count: number;
+  variant?: "overlay" | "inline";
+}
+
+const { count, variant = "inline" } = Astro.props;
+const label = count > 1 ? `${count} Videos` : "Watch Video";
+---
+
+{count > 0 && (
+  variant === "overlay" ? (
+    <span class="inline-flex items-center gap-1 bg-rx-ink/85 backdrop-blur-xs text-white font-mono text-[11px] font-semibold px-2.5 py-1 rounded-[4px] border border-white/15">
+      <Play class="w-3 h-3 text-red-500 fill-red-500" />
+      <span>{label}</span>
+    </span>
+  ) : (
+    <span class="inline-flex items-center gap-1 bg-red-50 text-red-700 border border-red-200 font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px]">
+      <Play class="w-3 h-3 fill-current" />
+      <span>{label}</span>
+    </span>
+  )
+)}

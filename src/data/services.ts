@@ -25,6 +25,7 @@ export interface ServiceData {
   image: string;
   galleryImages: string[];
   galleryImageClasses?: string[];
+  youtubeVideos?: string[];
 }
 
 export const SERVICES: ServiceData[] = [
