@@ -12,11 +12,11 @@ const parsedVideos = parseYouTubeVideos(videos);
 ---
 
 {parsedVideos.length > 0 && (
-  <div class="mb-8 space-y-4">
+  <div class="mb-8 space-y-3">
     <div class="flex items-center justify-between gap-2">
-      <h3 class="text-lg-rx font-display font-bold text-rx-ink flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-600 text-white">
-          <Play class="w-3.5 h-3.5 fill-current ml-0.5" />
+      <h3 class="text-base-rx font-display font-bold text-rx-ink flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-600 text-white">
+          <Play class="w-3 h-3 fill-current ml-0.5" />
         </span>
         <span>
           {parsedVideos.length === 1 ? "Watch Service Video" : `Watch Service Videos (${parsedVideos.length})`}
@@ -24,10 +24,10 @@ const parsedVideos = parseYouTubeVideos(videos);
       </h3>
     </div>
 
-    <div class={`grid grid-cols-1 ${parsedVideos.length > 1 ? "sm:grid-cols-2" : ""} gap-4`}>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
       {parsedVideos.map((video, idx) => (
         <div class="rounded-[8px] border border-hairline bg-rx-paper overflow-hidden shadow-xs">
-          <div class="relative aspect-video w-full bg-rx-ink overflow-hidden" data-yt-container>
+          <div class="relative aspect-video w-full bg-rx-ink overflow-hidden">
             <button
               type="button"
               class="group relative w-full h-full block cursor-pointer focus-visible:outline-rx-blue"
@@ -40,28 +40,25 @@ const parsedVideos = parseYouTubeVideos(videos);
                 alt={`${serviceTitle} YouTube video thumbnail ${idx + 1}`}
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-220"
                 loading="lazy"
-                width="480"
-                height="360"
+                width="320"
+                height="180"
               />
-              <div class="absolute inset-0 bg-rx-ink/30 group-hover:bg-rx-ink/15 transition-colors flex items-center justify-center">
-                <div class="w-16 h-11 rounded-[12px] bg-[#FF0000] group-hover:bg-[#e60000] group-hover:scale-110 transition-all duration-150 flex items-center justify-center shadow-lg">
-                  <Play class="w-6 h-6 text-white fill-white ml-0.5" />
+              <div class="absolute inset-0 bg-rx-ink/25 group-hover:bg-rx-ink/10 transition-colors flex items-center justify-center">
+                <div class="w-11 h-8 rounded-[8px] bg-[#FF0000] group-hover:bg-[#e60000] group-hover:scale-110 transition-all duration-150 flex items-center justify-center shadow-md">
+                  <Play class="w-4 h-4 text-white fill-white ml-0.5" />
                 </div>
               </div>
-              <span class="absolute bottom-3 left-3 bg-rx-ink/85 backdrop-blur-xs text-white font-mono text-xs-rx px-2.5 py-1 rounded-[4px]">
-                Click to watch video
-              </span>
             </button>
           </div>
-          <div class="px-3 py-2 flex items-center justify-between text-xs-rx font-mono text-rx-steel border-t border-hairline bg-white">
-            <span>YouTube Video {parsedVideos.length > 1 ? `#${idx + 1}` : ""}</span>
+          <div class="px-2.5 py-1.5 flex items-center justify-between gap-1 text-[11px] font-mono text-rx-steel border-t border-hairline bg-white">
+            <span class="truncate">Video {parsedVideos.length > 1 ? `#${idx + 1}` : ""}</span>
             <a
               href={video.watchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-rx-blue hover:underline font-medium"
+              class="inline-flex items-center gap-1 text-rx-blue hover:underline font-medium shrink-0"
             >
-              <span>Open in YouTube</span>
+              <span>YouTube</span>
               <ExternalLink class="w-3 h-3" />
             </a>
           </div>
@@ -70,13 +67,39 @@ const parsedVideos = parseYouTubeVideos(videos);
     </div>
   </div>
 
+  <!-- YouTube Video Player Modal -->
+  <div id="yt-video-modal" class="fixed inset-0 z-50 bg-rx-ink/90 hidden items-center justify-center p-4">
+    <div class="relative max-w-3xl w-full bg-rx-ink p-2 rounded-[8px] border border-hairline shadow-2xl">
+      <button
+        id="yt-modal-close"
+        type="button"
+        class="absolute -top-10 right-0 text-white font-mono text-sm-rx hover:text-rx-blue p-2 cursor-pointer"
+      >
+        X Close (Esc)
+      </button>
+      <div id="yt-modal-frame-host" class="aspect-video w-full rounded-[6px] overflow-hidden bg-black"></div>
+    </div>
+  </div>
+
   <script>
+    const ytModal = document.getElementById("yt-video-modal");
+    const ytFrameHost = document.getElementById("yt-modal-frame-host");
+    const ytCloseBtn = document.getElementById("yt-modal-close");
+
+    const closeYtModal = () => {
+      if (ytModal && ytFrameHost) {
+        ytFrameHost.innerHTML = "";
+        ytModal.classList.add("hidden");
+        ytModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+    };
+
     document.querySelectorAll<HTMLButtonElement>("[data-yt-embed]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const embedUrl = btn.getAttribute("data-yt-embed");
         const title = btn.getAttribute("data-yt-title") || "Service YouTube Video";
-        const container = btn.closest("[data-yt-container]");
-        if (!embedUrl || !container) return;
+        if (!embedUrl || !ytModal || !ytFrameHost) return;
 
         const iframe = document.createElement("iframe");
         iframe.src = `${embedUrl}?autoplay=1&rel=0`;
@@ -86,9 +109,20 @@ const parsedVideos = parseYouTubeVideos(videos);
           "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.allowFullscreen = true;
 
-        container.innerHTML = "";
-        container.appendChild(iframe);
+        ytFrameHost.innerHTML = "";
+        ytFrameHost.appendChild(iframe);
+        ytModal.classList.remove("hidden");
+        ytModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
       });
+    });
+
+    ytCloseBtn?.addEventListener("click", closeYtModal);
+    ytModal?.addEventListener("click", (e) => {
+      if (e.target === ytModal) closeYtModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeYtModal();
     });
   </script>
 )}
