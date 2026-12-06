@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-06T21:52:36.142Z
+// Updated via Rooter-X Admin Portal on 2026-12-06T21:53:34.075Z
 export interface BlogPost {
   title: string;
   slug: string;
