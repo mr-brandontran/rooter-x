@@ -9,7 +9,9 @@ import ContactForm from "@/components/ui/ContactForm.astro";
 import Button from "@/components/ui/Button.astro";
 import { BUSINESS } from "@/config/business";
 import { BLOG_POSTS, type BlogPost } from "@/data/blog";
-import { Calendar, User, ArrowLeft } from "lucide-astro";
+import { SERVICES } from "@/data/services";
+import { parseRichBlocks } from "@/utils/richText";
+import { Calendar, User, ArrowLeft, ArrowRight, Link2 } from "lucide-astro";
 
 export async function getStaticPaths() {
   return BLOG_POSTS.map((post) => ({
@@ -23,6 +25,10 @@ export interface Props {
 }
 
 const { post } = Astro.props;
+const contentBlocks = parseRichBlocks(post.content);
+const linkedServiceObjects = (post.linkedServices || [])
+  .map((slug) => SERVICES.find((svc) => svc.slug === slug))
+  .filter((svc): svc is NonNullable<typeof svc> => Boolean(svc));
 ---
 
 <BaseLayout
@@ -67,10 +73,69 @@ const { post } = Astro.props;
       </div>
 
       <div class="space-y-6 text-base-rx text-rx-ink/90 font-body measure-prose">
-        {post.content.map((paragraph) => (
-          <p>{paragraph}</p>
+        {contentBlocks.map((lines) => (
+          <p class="leading-relaxed">
+            {lines.map((tokens, lineIdx) => (
+              <>
+                {tokens.map((token) =>
+                  token.type === "link" ? (
+                    <a
+                      href={token.href}
+                      target={token.external ? "_blank" : undefined}
+                      rel={token.external ? "noopener noreferrer" : undefined}
+                      class="text-rx-blue font-semibold underline underline-offset-2 hover:text-rx-blue-deep transition-colors break-words"
+                    >
+                      {token.label}
+                    </a>
+                  ) : (
+                    token.text
+                  )
+                )}
+                {lineIdx < lines.length - 1 && <br />}
+              </>
+            ))}
+          </p>
         ))}
       </div>
+
+      {linkedServiceObjects.length > 0 && (
+        <div class="mt-12 pt-8 border-t border-hairline space-y-4">
+          <div class="flex items-center gap-2 text-xs-rx font-mono font-bold uppercase tracking-wider text-rx-blue">
+            <Link2 class="w-4 h-4" />
+            <span>Related Rooter-X Services</span>
+          </div>
+          <div class={`grid grid-cols-1 ${linkedServiceObjects.length > 1 ? "sm:grid-cols-2" : ""} gap-4`}>
+            {linkedServiceObjects.map((svc) => (
+              <a
+                href={`/services/${svc.slug}`}
+                class="group flex items-center gap-4 p-4 rounded-[8px] border border-hairline bg-rx-paper hover:border-rx-blue transition-colors"
+              >
+                <div class="w-20 h-16 rounded-[6px] overflow-hidden bg-rx-ink shrink-0">
+                  <img
+                    src={svc.image}
+                    alt={svc.title}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    width="160"
+                    height="128"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="min-w-0 flex-grow">
+                  <h2 class="text-base-rx font-display font-bold text-rx-ink group-hover:text-rx-blue transition-colors truncate">
+                    {svc.title}
+                  </h2>
+                  <p class="text-xs-rx text-rx-steel line-clamp-1 mt-0.5">
+                    {svc.shortDescription}
+                  </p>
+                  <span class="inline-flex items-center gap-1 font-mono text-xs-rx font-semibold text-rx-blue mt-1.5">
+                    View Service Page <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 

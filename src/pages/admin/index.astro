@@ -443,12 +443,26 @@ import { BUSINESS } from "@/config/business";
                 <!-- Content Paragraphs -->
                 <div class="space-y-4">
                   <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Article Content Paragraphs</h3>
-                    <button type="button" id="add-blog-paragraph-btn" class="text-xs text-blue-600 hover:text-blue-800 font-bold cursor-pointer">+ Add Paragraph</button>
+                    <div>
+                      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Article Content Paragraphs</h3>
+                      <p class="text-[11px] text-slate-500 mt-0.5">Highlight any text (or place your cursor) and click the <span class="font-bold text-blue-600">Add Link / Service</span> button to turn words into clickable links.</p>
+                    </div>
+                    <button type="button" id="add-blog-paragraph-btn" class="text-xs text-blue-600 hover:text-blue-800 font-bold cursor-pointer shrink-0">+ Add Paragraph</button>
                   </div>
 
                   <div id="blog-paragraphs-container" class="space-y-3">
                     <!-- Dynamic blog paragraphs -->
+                  </div>
+                </div>
+
+                <!-- Linked Service Pages CTA Section -->
+                <div class="space-y-3 pt-4 border-t border-slate-100">
+                  <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Link Service Pages to This Blog Post (Optional)</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Select any services to display clickable service cards directly below the article.</p>
+                  </div>
+                  <div id="blog-linked-services-container" class="flex flex-wrap gap-2">
+                    <!-- Dynamic service link checkboxes -->
                   </div>
                 </div>
 
@@ -578,6 +592,54 @@ import { BUSINESS } from "@/config/business";
           </section>
 
         </main>
+      </div>
+
+      <!-- Chain Link Picker Modal for Blog Paragraphs -->
+      <div id="link-picker-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+          <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              <h3 class="text-sm font-bold">Insert Clickable Service or Web Link</h3>
+            </div>
+            <button type="button" id="close-link-modal-btn" class="text-slate-400 hover:text-white text-xs font-bold cursor-pointer px-2 py-1">✕</button>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <div>
+              <label for="link-service-select" class="block text-xs font-bold text-slate-700 mb-1">1. Quick Pick a Rooter-X Service Page</label>
+              <select id="link-service-select" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-600 outline-none">
+                <option value="">-- Choose a Service Page (or paste URL below) --</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="link-url-input" class="block text-xs font-bold text-slate-700 mb-1">2. Link URL (Destination)</label>
+              <input type="text" id="link-url-input" placeholder="/services/sewer-line-spot-repairs or https://..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-blue-600 outline-none" />
+            </div>
+
+            <div>
+              <label for="link-text-input" class="block text-xs font-bold text-slate-700 mb-1">3. Clickable Text (What visitors see & click)</label>
+              <input type="text" id="link-text-input" placeholder="e.g. Sewer Line Spot Repair service page" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <button type="button" id="cancel-link-modal-btn" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                Cancel
+              </button>
+              <button type="button" id="confirm-insert-link-btn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <span>Insert Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -1234,6 +1296,7 @@ import { BUSINESS } from "@/config/business";
           document.getElementById("blog-image-preview").classList.add("hidden");
           document.getElementById("blog-image-placeholder").classList.remove("hidden");
           renderBlogParagraphs([""]);
+          renderBlogLinkedServices([]);
         } else {
           const post = blogs[index];
           document.getElementById("edit-blog-title").value = post.title || "";
@@ -1256,6 +1319,7 @@ import { BUSINESS } from "@/config/business";
           }
 
           renderBlogParagraphs(post.content || [""]);
+          renderBlogLinkedServices(post.linkedServices || []);
         }
       }
 
@@ -1318,38 +1382,198 @@ import { BUSINESS } from "@/config/business";
         reader.readAsDataURL(file);
       });
 
+      // Chain Link Picker State & Helpers
+      let activeBlogTextarea = null;
+      let activeLinkSelectionStart = 0;
+      let activeLinkSelectionEnd = 0;
+
+      const linkModal = document.getElementById("link-picker-modal");
+      const linkServiceSelect = document.getElementById("link-service-select");
+      const linkUrlInput = document.getElementById("link-url-input");
+      const linkTextInput = document.getElementById("link-text-input");
+
+      function populateLinkServiceDropdown() {
+        if (!linkServiceSelect) return;
+        linkServiceSelect.innerHTML = `<option value="">-- Choose a Service Page (or paste URL below) --</option>`;
+
+        services.forEach((svc) => {
+          const opt = document.createElement("option");
+          opt.value = `/services/${svc.slug}`;
+          opt.textContent = `Service: ${svc.title}`;
+          opt.setAttribute("data-label", svc.title);
+          linkServiceSelect.appendChild(opt);
+        });
+
+        const extras = [
+          { value: "/services/", text: "Page: All Plumbing Services", label: "all plumbing services" },
+          { value: "/contact/", text: "Page: Contact / Request Service", label: "contact Rooter-X Plumbing" },
+        ];
+        extras.forEach((ex) => {
+          const opt = document.createElement("option");
+          opt.value = ex.value;
+          opt.textContent = ex.text;
+          opt.setAttribute("data-label", ex.label);
+          linkServiceSelect.appendChild(opt);
+        });
+      }
+      populateLinkServiceDropdown();
+
+      function openLinkPickerModal(textarea) {
+        activeBlogTextarea = textarea;
+        activeLinkSelectionStart = typeof textarea.selectionStart === "number" ? textarea.selectionStart : textarea.value.length;
+        activeLinkSelectionEnd = typeof textarea.selectionEnd === "number" ? textarea.selectionEnd : textarea.value.length;
+
+        const selectedText = textarea.value.slice(activeLinkSelectionStart, activeLinkSelectionEnd).trim();
+        linkServiceSelect.value = "";
+        linkUrlInput.value = "";
+        linkTextInput.value = selectedText;
+
+        linkModal?.classList.remove("hidden");
+        linkServiceSelect?.focus();
+      }
+
+      function closeLinkPickerModal() {
+        linkModal?.classList.add("hidden");
+        activeBlogTextarea = null;
+      }
+
+      linkServiceSelect?.addEventListener("change", () => {
+        const selectedOption = linkServiceSelect.options[linkServiceSelect.selectedIndex];
+        const chosenUrl = linkServiceSelect.value;
+        const suggestedLabel = selectedOption?.getAttribute("data-label") || "";
+        if (chosenUrl) {
+          linkUrlInput.value = chosenUrl;
+          if (!linkTextInput.value.trim() && suggestedLabel) {
+            linkTextInput.value = suggestedLabel;
+          }
+        }
+      });
+
+      document.getElementById("close-link-modal-btn")?.addEventListener("click", closeLinkPickerModal);
+      document.getElementById("cancel-link-modal-btn")?.addEventListener("click", closeLinkPickerModal);
+      linkModal?.addEventListener("click", (e) => {
+        if (e.target === linkModal) closeLinkPickerModal();
+      });
+
+      document.getElementById("confirm-insert-link-btn")?.addEventListener("click", () => {
+        if (!activeBlogTextarea) return;
+        const url = linkUrlInput.value.trim();
+        const label = linkTextInput.value.trim() || url;
+
+        if (!url) {
+          showToast("Please pick a service page or enter a URL.", "error");
+          return;
+        }
+        if (!url.startsWith("/") && !/^https?:\/\//i.test(url)) {
+          showToast("URL must start with https://, http://, or /", "error");
+          return;
+        }
+
+        const val = activeBlogTextarea.value;
+        const before = val.slice(0, activeLinkSelectionStart);
+        const after = val.slice(activeLinkSelectionEnd);
+        const needLeadingSpace = before.length > 0 && !/[\s(]$/.test(before);
+        const needTrailingSpace = after.length > 0 && !/^[\s.,;:!?)]/.test(after);
+        const markdownLink = `${needLeadingSpace ? " " : ""}[${label}](${url})${needTrailingSpace ? " " : ""}`;
+
+        activeBlogTextarea.value = before + markdownLink + after;
+        const nextCursorPos = (before + markdownLink).length;
+        const targetTextarea = activeBlogTextarea;
+
+        closeLinkPickerModal();
+        targetTextarea.focus();
+        targetTextarea.setSelectionRange(nextCursorPos, nextCursorPos);
+        showToast("🔗 Clickable link inserted into paragraph!");
+      });
+
+      // Create Blog Paragraph Row with Chain Link Toolbar
+      function createBlogParagraphRow(pText = "") {
+        const wrapper = document.createElement("div");
+        wrapper.className = "rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2";
+        wrapper.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Paragraph</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="insert-link-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 text-xs font-semibold transition cursor-pointer" title="Insert clickable link to a service page or website">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <span>Add Link / Service</span>
+              </button>
+              <button type="button" class="del-blog-para-btn p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition cursor-pointer" title="Delete paragraph">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+          <textarea rows="4" placeholder="Write paragraph text here... (Highlight any words and click 'Add Link / Service' above to make them clickable)" class="blog-para-input w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-600 outline-none"></textarea>
+        `;
+
+        const textarea = wrapper.querySelector(".blog-para-input");
+        textarea.value = pText || "";
+
+        wrapper.querySelector(".insert-link-btn").addEventListener("click", () => openLinkPickerModal(textarea));
+        wrapper.querySelector(".del-blog-para-btn").addEventListener("click", () => wrapper.remove());
+        return wrapper;
+      }
+
       // Render Blog Paragraphs
       function renderBlogParagraphs(paragraphs) {
         const container = document.getElementById("blog-paragraphs-container");
         container.innerHTML = "";
-
-        paragraphs.forEach((pText) => {
-          const wrapper = document.createElement("div");
-          wrapper.className = "flex gap-2 items-start";
-          wrapper.innerHTML = `
-            <textarea rows="4" placeholder="Paragraph text..." class="blog-para-input flex-grow px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none">${pText}</textarea>
-            <button type="button" class="del-blog-para-btn p-2 text-slate-400 hover:text-red-600 rounded-lg transition" title="Delete paragraph">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-            </button>
-          `;
-          wrapper.querySelector(".del-blog-para-btn").addEventListener("click", () => wrapper.remove());
-          container.appendChild(wrapper);
-        });
+        (paragraphs || [""]).forEach((pText) => container.appendChild(createBlogParagraphRow(pText)));
       }
 
       // Add Blog Paragraph
       document.getElementById("add-blog-paragraph-btn")?.addEventListener("click", () => {
         const container = document.getElementById("blog-paragraphs-container");
-        const wrapper = document.createElement("div");
-        wrapper.className = "flex gap-2 items-start";
-        wrapper.innerHTML = `
-          <textarea rows="4" placeholder="New paragraph text..." class="blog-para-input flex-grow px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none"></textarea>
-          <button type="button" class="del-blog-para-btn p-2 text-slate-400 hover:text-red-600 rounded-lg transition" title="Delete paragraph">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-          </button>
-        `;
-        wrapper.querySelector(".del-blog-para-btn").addEventListener("click", () => wrapper.remove());
-        container.appendChild(wrapper);
+        const row = createBlogParagraphRow("");
+        container.appendChild(row);
+        row.querySelector(".blog-para-input")?.focus();
+      });
+
+      // Render Linked Services Checkboxes for Blog Post
+      function renderBlogLinkedServices(selectedSlugs = []) {
+        const container = document.getElementById("blog-linked-services-container");
+        if (!container) return;
+        container.innerHTML = "";
+        const selectedSet = new Set(selectedSlugs || []);
+
+        services.forEach((svc) => {
+          const label = document.createElement("label");
+          const isChecked = selectedSet.has(svc.slug);
+          label.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition select-none ${
+            isChecked
+              ? "bg-blue-50 border-blue-400 text-blue-800"
+              : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+          }`;
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = svc.slug;
+          checkbox.checked = isChecked;
+          checkbox.className = "blog-linked-service-checkbox rounded text-blue-600 focus:ring-blue-500";
+
+          checkbox.addEventListener("change", () => {
+            label.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition select-none ${
+              checkbox.checked
+                ? "bg-blue-50 border-blue-400 text-blue-800"
+                : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+            }`;
+          });
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = svc.title;
+
+          label.appendChild(checkbox);
+          label.appendChild(textSpan);
+          container.appendChild(label);
+        });
+      }
+
+      // Wire top Save & Publish button to submit the blog form
+      document.getElementById("save-blog-btn")?.addEventListener("click", () => {
+        document.getElementById("blog-edit-form")?.requestSubmit();
       });
 
       // Save / Publish Blog Article
@@ -1366,8 +1590,10 @@ import { BUSINESS } from "@/config/business";
         const content = Array.from(document.querySelectorAll(".blog-para-input"))
           .map((t) => t.value.trim())
           .filter(Boolean);
+        const linkedServices = Array.from(document.querySelectorAll(".blog-linked-service-checkbox:checked"))
+          .map((cb) => cb.value);
 
-        const newPost = { title, slug, category, author, date, excerpt, image, content };
+        const newPost = { title, slug, category, author, date, excerpt, image, content, linkedServices };
 
         if (index >= 0) {
           blogs[index] = newPost;
@@ -1410,9 +1636,13 @@ import { BUSINESS } from "@/config/business";
 
         blogs.splice(index, 1);
         try {
+          const token = localStorage.getItem("rx_admin_token") || "";
           await fetch("/api/admin/save", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
             body: JSON.stringify({ type: "blog", data: blogs }),
           });
         } catch (err) {}

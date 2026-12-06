@@ -71,7 +71,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         filePath = "src/data/blog.ts";
         commitMessage = `Admin update: blog posts`;
         newFileContent = `// Updated via Rooter-X Admin Portal on ${new Date().toISOString()}\n` +
-          `export interface BlogPost {\n  title: string;\n  slug: string;\n  date: string;\n  excerpt: string;\n  author: string;\n  category: string;\n  content: string[];\n  image: string;\n}\n\n` +
+          `export interface BlogPost {\n  title: string;\n  slug: string;\n  date: string;\n  excerpt: string;\n  author: string;\n  category: string;\n  content: string[];\n  image: string;\n  linkedServices?: string[];\n}\n\n` +
           `export const BLOG_POSTS: BlogPost[] = ${JSON.stringify(payload.data, null, 2)};\n`;
       } else if (payload.type === "business") {
         filePath = "src/config/business.ts";

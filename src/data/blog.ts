@@ -8,6 +8,7 @@ export interface BlogPost {
   category: string;
   content: string[];
   image: string;
+  linkedServices?: string[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
