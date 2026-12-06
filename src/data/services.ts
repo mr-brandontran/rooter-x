@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-06T19:44:49.218Z
+// Updated via Rooter-X Admin Portal on 2026-12-06T20:26:22.833Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -139,6 +139,11 @@ export const SERVICES: ServiceData[] = [
         "question": "Does Rooter-X Plumbing serve all of Orange County ?",
         "answer": "Rooter-X Plumbing provides sewer camera inspections throughout Orange County, including Fullerton and surrounding communities. Contact us to confirm service availability in your area."
       }
+    ],
+    "youtubeVideos": [
+      "https://youtube.com/shorts/gHjIhKkf5To?si=aXYapENy5-BgcXog",
+      "https://youtu.be/kg4G47_-J5o?si=KO-XoWxWlT1_vksM",
+      "https://youtube.com/shorts/YTF2fp6w51U?si=p3fx0PBeF2KP49R9"
     ]
   },
   {
