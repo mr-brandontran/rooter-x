@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-06T19:43:54.689Z
+// Updated via Rooter-X Admin Portal on 2026-12-06T19:44:05.203Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
