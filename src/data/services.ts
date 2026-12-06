@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-06T20:26:22.833Z
+// Updated via Rooter-X Admin Portal on 2026-12-06T20:59:34.116Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -833,6 +833,11 @@ export const SERVICES: ServiceData[] = [
         "question": "Why choose Rooter-X for underground boring services?",
         "answer": "Rooter-X focuses on providing practical underground installation solutions while helping minimize unnecessary excavation and surface disruption. We work to identify the right approach for each property's underground boring needs."
       }
+    ],
+    "youtubeVideos": [
+      "https://youtube.com/shorts/xZqnTufrEZA?si=ZVissih0vUps0Pkq",
+      "https://youtube.com/shorts/XKKv04yzoas?si=svAMWQ5GnyG0xeGU",
+      "https://youtube.com/shorts/JKyZ24ECYAI?si=hvUFB_jO0wtssdMr"
     ]
   },
   {
