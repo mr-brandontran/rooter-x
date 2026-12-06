@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-02T22:56:27.766Z
+// Updated via Rooter-X Admin Portal on 2026-12-06T19:43:54.689Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -357,7 +357,9 @@ export const SERVICES: ServiceData[] = [
       }
     ],
     "youtubeVideos": [
-      "https://youtube.com/shorts/a5e3mBgU8HA"
+      "https://youtube.com/shorts/a5e3mBgU8HA",
+      "https://youtube.com/shorts/11u-OspxvmA?si=8tNquUUK_RXDz2JJ",
+      "https://youtube.com/shorts/BxhwDLYpuoc?si=Kjszci2HcEfZH9nP"
     ]
   },
   {
