@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-06T20:59:34.116Z
+// Updated via Rooter-X Admin Portal on 2026-12-07T23:34:03.131Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -476,6 +476,11 @@ export const SERVICES: ServiceData[] = [
         "question": "Does Rooter-X Plumbing offer pipe bursting in Orange County?",
         "answer": "Yes! Rooter-X Plumbing provides underground sewer replacement and trenchless pipe bursting solutions in Fullerton and throughout Orange County. Contact our team to discuss your property's sewer line conditions and schedule an evaluation."
       }
+    ],
+    "youtubeVideos": [
+      "https://youtube.com/shorts/oLNUCNgAQGM?si=UvKZK7WEQX63Ng4W",
+      "https://youtube.com/shorts/hM9CKMTBrFA?si=x9zmz2hgDNXBh_1C",
+      "https://youtube.com/shorts/Fbw7CcM_Ogo?si=75vFtRRfVfv9tle7"
     ]
   },
   {
