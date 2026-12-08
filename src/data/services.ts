@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-08T00:24:58.712Z
+// Updated via Rooter-X Admin Portal on 2026-12-08T00:42:32.747Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -717,6 +717,9 @@ export const SERVICES: ServiceData[] = [
         "question": "Why choose Rooter-X for epoxy pipe lining?",
         "answer": "Rooter-X focuses on providing professional pipe repair and rehabilitation solutions. We evaluate existing pipe conditions and help determine whether epoxy pipe lining is the right solution for your plumbing system."
       }
+    ],
+    "youtubeVideos": [
+      "https://youtube.com/shorts/1dSzZbWNLwA?si=7UcI-bHyHzFKTqKT"
     ]
   },
   {
