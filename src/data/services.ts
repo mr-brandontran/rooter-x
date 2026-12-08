@@ -1,4 +1,4 @@
-// Updated via Rooter-X Admin Portal on 2026-12-07T23:34:03.131Z
+// Updated via Rooter-X Admin Portal on 2026-12-08T00:24:58.712Z
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -969,6 +969,10 @@ export const SERVICES: ServiceData[] = [
         "question": "Why choose Rooter-X for pipe services?",
         "answer": "Rooter-X focuses on identifying plumbing pipe problems and recommending practical repair or replacement solutions. Our goal is to help restore your plumbing system's performance with dependable service."
       }
+    ],
+    "youtubeVideos": [
+      "https://youtube.com/shorts/vO5CxPl6eKw?si=vH84R8_LTFhRtJvn",
+      "https://youtube.com/shorts/HbZ3wKq0hz4?si=ypRsZKflTmcYdbNk"
     ]
   },
   {
